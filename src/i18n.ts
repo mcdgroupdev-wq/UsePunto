@@ -16,9 +16,9 @@ export const TRANSLATIONS = {
   es: {
     languageSwitcherLabel: 'Selector de idioma',
     waitlist: {
-      headline: 'Punto: encuentra a tu cofundador',
+      headline: 'Encuentra a tu cofundador',
       subtitle:
-        'Punto es la app que conecta a emprendedores para encontrar cofundador, socio técnico o equipo con el que lanzar una startup juntos.',
+        'Punto (usepunto.com) es una app para que emprendedores encuentren cofundador, socio o equipo para su startup. Creas tu perfil, dices qué buscas y haces match con personas que complementan tus habilidades. Disponible para Android.',
       counterLabel: 'personas en espera',
       emailLabel: 'Tu correo electrónico',
       emailPlaceholder: 'Tu correo electrónico',
@@ -74,7 +74,7 @@ export const TRANSLATIONS = {
     waitlist: {
       headline: 'Find your co-founder.',
       subtitle:
-        'Punto connects entrepreneurs with the partners they need to build their idea.',
+        'Punto connects entrepreneurs with the partners they need to build their idea. Create your profile, share what you are looking for, and match with people who complement your skills. Available on Android.',
       counterLabel: 'people waiting',
       emailLabel: 'Your email address',
       emailPlaceholder: 'Your email address',

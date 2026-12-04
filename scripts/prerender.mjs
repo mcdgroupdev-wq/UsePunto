@@ -13,44 +13,44 @@ const ROUTES = [
   {
     route: '/',
     outFile: path.join(distDir, 'index.html'),
-    title: 'Punto – Encuentra a tu cofundador | App para emprendedores',
+    title: 'Punto app – Encuentra cofundador o socio para tu startup',
     description:
-      'Punto conecta emprendedores para encontrar cofundador, socio técnico o equipo. Únete a la lista de espera.',
+      'Punto es una app para emprendedores que buscan cofundador, socio o equipo para su startup. Haz match con personas que complementan tus habilidades. Únete a la lista de espera.',
   },
   {
     route: '/privacidad',
     outFile: path.join(distDir, 'privacidad', 'index.html'),
-    title: 'Política de privacidad – Punto',
+    title: 'Política de privacidad – Punto app',
     description:
-      'Política de privacidad de Punto (MCD Group): información sobre cómo recopilamos, utilizamos, protegemos y gestionamos los datos de los usuarios.',
+      'Política de privacidad de Punto app (MCD Group): cómo recopilamos, utilizamos, protegemos y gestionamos los datos de los usuarios.',
   },
   {
     route: '/terminos',
     outFile: path.join(distDir, 'terminos', 'index.html'),
-    title: 'Términos y condiciones – Punto',
+    title: 'Términos y condiciones – Punto app',
     description:
-      'Términos y condiciones de uso de Punto (MCD Group), la app para emprendedores que buscan cofundadores, socios y colaboradores.',
+      'Términos y condiciones de uso de Punto app (MCD Group), la aplicación para emprendedores que buscan cofundador o socio.',
   },
   {
     route: '/aviso-legal',
     outFile: path.join(distDir, 'aviso-legal', 'index.html'),
-    title: 'Aviso legal – Punto',
+    title: 'Aviso legal – Punto app',
     description:
-      'Aviso legal e información identificativa de Punto y MCD Group conforme a la LSSI-CE.',
+      'Aviso legal e información identificativa de Punto app y MCD Group conforme a la LSSI-CE.',
   },
   {
     route: '/seguridad-infantil',
     outFile: path.join(distDir, 'seguridad-infantil', 'index.html'),
-    title: 'Estándares de seguridad infantil – Punto',
+    title: 'Estándares de seguridad infantil – Punto app',
     description:
-      'Estándares de seguridad infantil de PUNTO (MCD Group): directrices sobre conductas prohibidas y protocolos de denuncia CSAE/CSAM.',
+      'Estándares de seguridad infantil de Punto app (MCD Group): directrices sobre conductas prohibidas y protocolos de denuncia CSAE/CSAM.',
   },
   {
     route: '/eliminar-cuenta',
     outFile: path.join(distDir, 'eliminar-cuenta', 'index.html'),
-    title: 'Eliminar tu cuenta de Punto',
+    title: 'Eliminar cuenta – Punto app',
     description:
-      'Cómo solicitar la eliminación de tu cuenta y datos personales en la app Punto (MCD Group): desde la app o por correo electrónico.',
+      'Cómo solicitar la eliminación de tu cuenta y datos personales en Punto app (MCD Group): desde la app o por correo electrónico.',
   },
 ];
 
@@ -124,6 +124,17 @@ async function run() {
         `<meta name="twitter:description" content="${safeDesc}" />`,
       )
       .replace('<div id="root"></div>', `<div id="root">${visibleMarkup}</div>`);
+
+    if (item.route === '/') {
+      pageHtml = pageHtml
+        .replace('<!--HOME_JSONLD_START-->\n', '')
+        .replace('    <!--HOME_JSONLD_END-->\n', '');
+    } else {
+      pageHtml = pageHtml.replace(
+        /\s*<!--HOME_JSONLD_START-->[\s\S]*?<!--HOME_JSONLD_END-->/,
+        '',
+      );
+    }
 
     fs.mkdirSync(path.dirname(item.outFile), { recursive: true });
     fs.writeFileSync(item.outFile, pageHtml, 'utf8');

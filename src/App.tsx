@@ -76,32 +76,32 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    let title = 'Punto – Encuentra a tu cofundador | App para emprendedores';
+    let title = 'Punto app – Encuentra cofundador o socio para tu startup';
     let description =
-      'Punto conecta emprendedores para encontrar cofundador, socio técnico o equipo. Únete a la lista de espera.';
+      'Punto es una app para emprendedores que buscan cofundador, socio o equipo para su startup. Haz match con personas que complementan tus habilidades. Únete a la lista de espera.';
 
     if (pathname === '/privacidad') {
-      title = 'Política de privacidad – Punto';
+      title = 'Política de privacidad – Punto app';
       description =
-        'Política de privacidad de Punto (MCD Group): información sobre cómo recopilamos, utilizamos, protegemos y gestionamos los datos de los usuarios.';
+        'Política de privacidad de Punto app (MCD Group): cómo recopilamos, utilizamos, protegemos y gestionamos los datos de los usuarios.';
     } else if (pathname === '/terminos') {
-      title = 'Términos y condiciones – Punto';
+      title = 'Términos y condiciones – Punto app';
       description =
-        'Términos y condiciones de uso de Punto (MCD Group), la app para emprendedores que buscan cofundadores, socios y colaboradores.';
+        'Términos y condiciones de uso de Punto app (MCD Group), la aplicación para emprendedores que buscan cofundador o socio.';
     } else if (pathname === '/aviso-legal') {
-      title = 'Aviso legal – Punto';
+      title = 'Aviso legal – Punto app';
       description =
-        'Aviso legal e información identificativa de Punto y MCD Group conforme a la LSSI-CE.';
+        'Aviso legal e información identificativa de Punto app y MCD Group conforme a la LSSI-CE.';
     } else if (pathname === '/seguridad-infantil') {
-      title = 'Estándares de seguridad infantil – Punto';
+      title = 'Estándares de seguridad infantil – Punto app';
       description =
-        'Estándares de seguridad infantil de PUNTO (MCD Group): directrices sobre conductas prohibidas y protocolos de denuncia CSAE/CSAM.';
+        'Estándares de seguridad infantil de Punto app (MCD Group): directrices sobre conductas prohibidas y protocolos de denuncia CSAE/CSAM.';
     } else if (pathname === '/eliminar-cuenta') {
-      title = 'Eliminar tu cuenta de Punto';
+      title = 'Eliminar cuenta – Punto app';
       description =
-        'Cómo solicitar la eliminación de tu cuenta y datos personales en la app Punto (MCD Group): desde la app o por correo electrónico.';
+        'Cómo solicitar la eliminación de tu cuenta y datos personales en Punto app (MCD Group): desde la app o por correo electrónico.';
     } else if (pathname !== '/') {
-      title = 'Página no encontrada – Punto';
+      title = 'Página no encontrada – Punto app';
     }
 
     document.title = title;
