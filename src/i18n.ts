@@ -16,6 +16,7 @@ export const TRANSLATIONS = {
   es: {
     languageSwitcherLabel: 'Selector de idioma',
     waitlist: {
+      statusBadge: 'En desarrollo · Muy pronto',
       headline: 'Encuentra a tu futuro cofundador.',
       subtitle:
         'Conecta con el talento adecuado, forma tu equipo y construye algo juntos.',
@@ -71,6 +72,7 @@ export const TRANSLATIONS = {
   en: {
     languageSwitcherLabel: 'Language selector',
     waitlist: {
+      statusBadge: 'In development · Coming soon',
       headline: 'Find your future co-founder.',
       subtitle:
         'Connect with the right talent, build your team, and create something together.',

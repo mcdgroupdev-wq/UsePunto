@@ -41,7 +41,7 @@ export function renderRoute(route: PrerenderRoute): string {
       <div className="relative min-h-dvh overflow-x-hidden bg-[#E9ECF2] text-[#0B0B0D]">
         <AmbientBackdrop />
         <ScreenShell>
-          <WaitlistView count={null} loadingCount={false} onSuccess={noop} onNavigate={noop} />
+          <WaitlistView onSuccess={noop} onNavigate={noop} />
         </ScreenShell>
       </div>
     </I18nProvider>,

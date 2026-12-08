@@ -1,63 +1,14 @@
-import { ArrowUpRight, Bell } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { MouseEvent } from 'react';
 import { PUNTO_BRAND } from '../config/punto';
 import { useI18n } from '../i18n';
-import { AnimatedCounter } from './AnimatedCounter';
 import { LanguageToggle } from './LanguageToggle';
 import { PuntoBrandMark } from './PuntoLogo';
 
 interface ConfirmationViewProps {
-  count: number | null;
   onBack: () => void;
   onNavigate?: (path: string) => void;
-}
-
-function PeopleTrioIllustration() {
-  return (
-    <svg
-      width="94"
-      height="58"
-      viewBox="0 0 98 60"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <defs>
-        <radialGradient id="fig-dark" cx="35%" cy="28%" r="75%">
-          <stop offset="0%" stopColor="#3F3F46" />
-          <stop offset="55%" stopColor="#141417" />
-          <stop offset="100%" stopColor="#050507" />
-        </radialGradient>
-        <radialGradient id="fig-light" cx="35%" cy="25%" r="78%">
-          <stop offset="0%" stopColor="#F4F4F5" />
-          <stop offset="65%" stopColor="#D4D4D8" />
-          <stop offset="100%" stopColor="#A1A1AA" />
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="49" cy="54" rx="38" ry="3.5" fill="#000000" fillOpacity="0.08" />
-
-      <circle cx="17" cy="27" r="6.5" fill="url(#fig-light)" />
-      <path
-        d="M 6 50 C 6 42.8203 10.9249 37 17 37 C 23.0751 37 28 42.8203 28 50 V 52 H 6 V 50 Z"
-        fill="url(#fig-light)"
-      />
-
-      <circle cx="77" cy="23" r="8.5" fill="url(#fig-light)" />
-      <path
-        d="M 62 52 C 62 43.1634 68.7157 36 77 36 C 85.2843 36 92 43.1634 92 52 V 54 H 62 V 52 Z"
-        fill="url(#fig-light)"
-      />
-
-      <circle cx="46" cy="18" r="10.5" fill="url(#fig-dark)" />
-      <path
-        d="M 27 54 C 27 42.9543 35.5066 34 46 34 C 56.4934 34 65 42.9543 65 54 V 56 H 27 V 54 Z"
-        fill="url(#fig-dark)"
-      />
-    </svg>
-  );
 }
 
 function SocialIcon({ id }: { id: 'tiktok' | 'instagram' | 'youtube' }) {
@@ -95,7 +46,6 @@ function SocialIcon({ id }: { id: 'tiktok' | 'instagram' | 'youtube' }) {
 }
 
 export function ConfirmationView({
-  count,
   onBack,
   onNavigate,
 }: ConfirmationViewProps) {
@@ -109,12 +59,9 @@ export function ConfirmationView({
       transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
       className="flex flex-1 flex-col justify-between"
     >
-      <header className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 pt-1">
-        <div aria-hidden="true" />
-        <PuntoBrandMark symbolSize={38} />
-        <div className="justify-self-end">
-          <LanguageToggle />
-        </div>
+      <header className="flex w-full items-center justify-between gap-3 rounded-full border border-black/[0.06] bg-white/92 px-3.5 py-2 shadow-[0_6px_22px_rgba(15,23,42,0.05)] backdrop-blur-md">
+        <PuntoBrandMark symbolSize={30} />
+        <LanguageToggle variant="inline" />
       </header>
 
       <main className="my-auto w-full py-4 text-center">
@@ -229,44 +176,12 @@ export function ConfirmationView({
           </p>
         </motion.div>
 
-        {/* Tarjeta del contador actual */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 rounded-[24px] border border-white bg-white/90 px-4 py-3.5 text-left shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur-md"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-[26px] font-bold leading-none tracking-[-0.03em] text-[#0B0B0D]">
-                <AnimatedCounter
-                  value={count}
-                  loading={false}
-                />
-              </div>
-              <p className="mt-1 text-[12px] font-medium text-[#52525B]">
-                {t.confirmation.counterLabel}
-              </p>
-              {count !== null && (
-                <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#52525B]">
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#DCFCE7] text-[#16A34A]">
-                    <ArrowUpRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  <span>{t.confirmation.growing}</span>
-                </div>
-              )}
-            </div>
-
-            <PeopleTrioIllustration />
-          </div>
-        </motion.div>
-
         {/* Recordatorio */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-3 flex items-center gap-3 rounded-[22px] border border-white bg-white/80 px-4 py-2.5 text-left shadow-[0_6px_18px_rgba(15,23,42,0.04)] backdrop-blur-sm"
+          transition={{ duration: 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 flex items-center gap-3 rounded-[22px] border border-white bg-white/88 px-4 py-3 text-left shadow-[0_6px_18px_rgba(15,23,42,0.04)] backdrop-blur-sm"
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F1F2F6] text-[#0B0B0D]">
             <Bell className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />

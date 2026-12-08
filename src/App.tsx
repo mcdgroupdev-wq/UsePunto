@@ -13,7 +13,6 @@ import { TermsPage } from './components/TermsPage';
 import { UnsubscribeView } from './components/UnsubscribeView';
 import { WaitlistView } from './components/WaitlistView';
 import { I18nProvider } from './i18n';
-import { supabase } from './lib/supabase';
 
 type AppScreen = 'intro' | 'waitlist' | 'confirmation' | 'unsubscribe';
 
@@ -62,9 +61,6 @@ function AppContent() {
     getUnsubscribeTokenFromUrl(),
   );
   const [screen, setScreen] = useState<AppScreen>(() => getInitialScreen());
-
-  const [count, setCount] = useState<number | null>(null);
-  const [loadingCount, setLoadingCount] = useState<boolean>(true);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -142,57 +138,13 @@ function AppContent() {
     }
   }, [screen]);
 
-  const loadWaitlistCount = useCallback(async () => {
-    if (!supabase) {
-      setCount(null);
-      setLoadingCount(false);
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase.rpc('get_waitlist_count');
-      if (error) {
-        console.error(error);
-        setCount(null);
-        return;
-      }
-
-      const parsed = typeof data === 'number' ? data : Number(data);
-      setCount(Number.isFinite(parsed) ? parsed : null);
-    } catch (err) {
-      console.error(err);
-      setCount(null);
-    } finally {
-      setLoadingCount(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (pathname !== '/') {
-      return;
-    }
-    loadWaitlistCount();
-  }, [pathname, loadWaitlistCount]);
-
-  useEffect(() => {
-    if (pathname !== '/' || (screen !== 'waitlist' && screen !== 'confirmation')) {
-      return;
-    }
-    const handleFocus = () => {
-      loadWaitlistCount();
-    };
-    window.addEventListener('focus', handleFocus);
-    return () => window.removeEventListener('focus', handleFocus);
-  }, [pathname, screen, loadWaitlistCount]);
-
   const handleIntroComplete = useCallback(() => {
     setScreen((prev) => (prev === 'intro' ? 'waitlist' : prev));
   }, []);
 
-  const handleRegistrationSuccess = useCallback(async () => {
-    await loadWaitlistCount();
+  const handleRegistrationSuccess = useCallback(() => {
     setScreen('confirmation');
-  }, [loadWaitlistCount]);
+  }, []);
 
   const handleBackToWaitlist = useCallback(() => {
     if (typeof window !== 'undefined' && unsubscribeToken) {
@@ -201,9 +153,8 @@ function AppContent() {
       setUnsubscribeToken(null);
       window.history.replaceState({}, '', url.pathname + url.search);
     }
-    loadWaitlistCount();
     setScreen('waitlist');
-  }, [unsubscribeToken, loadWaitlistCount]);
+  }, [unsubscribeToken]);
 
   if (pathname === '/privacidad') {
     return <PrivacyPolicyPage onNavigate={navigate} />;
@@ -242,8 +193,6 @@ function AppContent() {
           {screen === 'waitlist' && (
             <WaitlistView
               key="waitlist"
-              count={count}
-              loadingCount={loadingCount}
               onSuccess={handleRegistrationSuccess}
               onNavigate={navigate}
             />
@@ -252,7 +201,6 @@ function AppContent() {
           {screen === 'confirmation' && (
             <ConfirmationView
               key="confirmation"
-              count={count}
               onBack={handleBackToWaitlist}
               onNavigate={navigate}
             />

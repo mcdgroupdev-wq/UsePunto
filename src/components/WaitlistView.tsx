@@ -1,34 +1,27 @@
 import {
   AlertCircle,
   ArrowRight,
-  ArrowUpRight,
   Check,
   CheckCircle2,
   Heart,
   Loader2,
   Mail,
-  Users,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { type FormEvent, type MouseEvent, useId, useState } from 'react';
 import { isValidEmail, normalizeEmail, PUNTO_BRAND } from '../config/punto';
 import { useI18n } from '../i18n';
 import { supabase } from '../lib/supabase';
-import { AnimatedCounter } from './AnimatedCounter';
 import { LanguageToggle } from './LanguageToggle';
 import { PuntoBrandMark } from './PuntoLogo';
 import { FooterSocialLinks } from './SocialLinks';
 
 interface WaitlistViewProps {
-  count: number | null;
-  loadingCount: boolean;
   onSuccess: () => Promise<void> | void;
   onNavigate?: (path: string) => void;
 }
 
 export function WaitlistView({
-  count,
-  loadingCount,
   onSuccess,
   onNavigate,
 }: WaitlistViewProps) {
@@ -115,91 +108,53 @@ export function WaitlistView({
       transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
       className="flex flex-1 flex-col justify-between"
     >
-      {/* Cabecera animada con logotipo interactivo y selector ES | EN */}
+      {/* Barra superior minimalista estilo píldora con marca Punto y selector ES | EN */}
       <motion.header
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-        className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2 pt-1"
+        className="flex w-full items-center justify-between gap-3 rounded-full border border-black/[0.06] bg-white/92 px-3.5 py-2 shadow-[0_6px_22px_rgba(15,23,42,0.05)] backdrop-blur-md"
       >
-        <div aria-hidden="true" />
-        <PuntoBrandMark symbolSize={42} />
-        <div className="justify-self-end">
-          <LanguageToggle />
-        </div>
+        <PuntoBrandMark symbolSize={30} />
+        <LanguageToggle variant="inline" />
       </motion.header>
 
-      {/* Contenido principal con entrada escalonada */}
-      <main className="my-auto w-full py-5">
+      {/* Contenido principal centrado */}
+      <main className="my-auto w-full py-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/[0.07] bg-white/90 px-3.5 py-1.5 text-[11.5px] font-medium text-[#3F3F46] shadow-[0_4px_14px_rgba(15,23,42,0.04)] backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0C]" aria-hidden="true" />
+            <span>{t.waitlist.statusBadge}</span>
+          </div>
+
           <h1
-            className="mx-auto max-w-[16ch] font-display text-[29px] leading-[1.08] font-bold tracking-[-0.035em] text-[#0B0B0D] sm:text-[33px]"
+            className="mx-auto max-w-[16ch] font-display text-[31px] leading-[1.06] font-bold tracking-[-0.035em] text-[#0B0B0D] sm:text-[34px]"
             style={{ textWrap: 'balance' }}
           >
             {t.waitlist.headline}
           </h1>
 
           <p
-            className="mx-auto mt-3 max-w-[34ch] text-[14.5px] leading-[1.52] text-[#52525B]"
+            className="mx-auto mt-3.5 max-w-[34ch] text-[14.5px] leading-[1.52] text-[#52525B]"
             style={{ textWrap: 'balance' }}
           >
             {t.waitlist.subtitle}
           </p>
         </motion.div>
 
-        {/* Tarjeta del contador con micro-elevación */}
-        <motion.div
-          initial={{ opacity: 0, y: 14, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ y: -2, transition: { duration: 0.2 } }}
-          className="mt-6"
-        >
-            <div className="mx-auto flex w-full max-w-[300px] items-center justify-between gap-3 rounded-[22px] border border-white bg-white/88 px-4 py-3 shadow-[0_10px_28px_rgba(15,23,42,0.06)] backdrop-blur-md">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ECEEF2] text-[#0B0B0D]">
-                  <Users className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden="true" />
-                </div>
-                <div className="min-w-0 text-left">
-                  <div className="flex items-baseline gap-2">
-                    <AnimatedCounter
-                      value={count}
-                      loading={loadingCount}
-                      className="font-display text-[22px] font-bold leading-none tracking-[-0.025em] text-[#0B0B0D]"
-                    />
-                  </div>
-                  <p className="mt-1 text-[11.5px] font-medium text-[#71717A] truncate">
-                    {t.waitlist.counterLabel}
-                  </p>
-                </div>
-              </div>
-
-              {count !== null && (
-                <motion.div
-                  animate={{ scale: [1, 1.08, 1] }}
-                  transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#DCFCE7] text-[#16A34A]"
-                  aria-hidden="true"
-                >
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.4} />
-                </motion.div>
-              )}
-            </div>
-          </motion.div>
-
           {/* Formulario con microinteracciones */}
           <motion.form
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onSubmit={handleSubmit}
             noValidate
-            className="mt-5 space-y-3"
+            className="mt-7 space-y-3"
           >
           <div>
             <label htmlFor={emailInputId} className="sr-only">
