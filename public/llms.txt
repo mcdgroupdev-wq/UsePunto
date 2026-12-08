@@ -1,13 +1,12 @@
 # Punto
-> Punto (usepunto.com) es una app móvil para que emprendedores encuentren
-> cofundador, socio o equipo para su startup. Funciona por perfiles y
-> match entre personas con habilidades complementarias. Disponible para
-> Android. Gratis, con suscripción opcional Punto Pro.
+> Punto (usepunto.com) está actualmente en desarrollo. Conecta con personas
+> que comparten tus ganas de crear algo: encuentra talento, forma tu equipo
+> y empieza a construir. Lista de espera abierta.
 
 ## Enlaces
-- [Web](https://usepunto.com/)
-- [Google Play](https://play.google.com/store/apps/details?id=app.rork.g5qa71ndoqsgbq34lfd0p)
+- [Web y lista de espera](https://usepunto.com/)
 - [Política de privacidad](https://usepunto.com/privacidad)
 - [Términos](https://usepunto.com/terminos)
 - [Seguridad infantil](https://usepunto.com/seguridad-infantil)
+- [Eliminar cuenta](https://usepunto.com/eliminar-cuenta)
 - Contacto: hola@usepunto.com

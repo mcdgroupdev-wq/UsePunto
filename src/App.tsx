@@ -76,9 +76,9 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    let title = 'Punto app – Encuentra cofundador o socio para tu startup';
+    let title = 'Punto – Encuentra a tu futuro cofundador | Lista de espera';
     let description =
-      'Punto es una app para emprendedores que buscan cofundador, socio o equipo para su startup. Haz match con personas que complementan tus habilidades. Únete a la lista de espera.';
+      'Conecta con personas con talento, encuentra a tu equipo y construye algo juntos. Apúntate a la lista de espera y sé de los primeros en unirte a Punto.';
 
     if (pathname === '/privacidad') {
       title = 'Política de privacidad – Punto app';

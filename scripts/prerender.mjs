@@ -13,9 +13,9 @@ const ROUTES = [
   {
     route: '/',
     outFile: path.join(distDir, 'index.html'),
-    title: 'Punto app – Encuentra cofundador o socio para tu startup',
+    title: 'Punto – Encuentra a tu futuro cofundador | Lista de espera',
     description:
-      'Punto es una app para emprendedores que buscan cofundador, socio o equipo para su startup. Haz match con personas que complementan tus habilidades. Únete a la lista de espera.',
+      'Conecta con personas con talento, encuentra a tu equipo y construye algo juntos. Apúntate a la lista de espera y sé de los primeros en unirte a Punto.',
   },
   {
     route: '/privacidad',
@@ -124,17 +124,6 @@ async function run() {
         `<meta name="twitter:description" content="${safeDesc}" />`,
       )
       .replace('<div id="root"></div>', `<div id="root">${visibleMarkup}</div>`);
-
-    if (item.route === '/') {
-      pageHtml = pageHtml
-        .replace('<!--HOME_JSONLD_START-->\n', '')
-        .replace('    <!--HOME_JSONLD_END-->\n', '');
-    } else {
-      pageHtml = pageHtml.replace(
-        /\s*<!--HOME_JSONLD_START-->[\s\S]*?<!--HOME_JSONLD_END-->/,
-        '',
-      );
-    }
 
     fs.mkdirSync(path.dirname(item.outFile), { recursive: true });
     fs.writeFileSync(item.outFile, pageHtml, 'utf8');

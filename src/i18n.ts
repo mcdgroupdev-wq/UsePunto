@@ -16,19 +16,18 @@ export const TRANSLATIONS = {
   es: {
     languageSwitcherLabel: 'Selector de idioma',
     waitlist: {
-      headline: 'Encuentra a tu cofundador',
+      headline: 'Encuentra a tu futuro cofundador.',
       subtitle:
-        'Punto (usepunto.com) es una app para que emprendedores encuentren cofundador, socio o equipo para su startup. Creas tu perfil, dices qué buscas y haces match con personas que complementan tus habilidades. Disponible para Android.',
+        'Conecta con personas con talento, encuentra a tu equipo y construye algo juntos.',
       counterLabel: 'personas en espera',
       emailLabel: 'Tu correo electrónico',
       emailPlaceholder: 'Tu correo electrónico',
-      submitButton: 'Unirme a la lista',
+      submitButton: 'Unirme a la lista de espera',
       submittingButton: 'Procesando...',
       consentPrefix: 'Acepto la',
       consentLink: 'Política de privacidad',
-      consentSuffix:
-        'y recibir novedades y un correo cuando Punto esté disponible. Puedo darme de baja cuando quiera.',
-      heartNote: 'Te avisaremos cuando Punto esté listo',
+      consentSuffix: 'y recibir un aviso por correo en el lanzamiento.',
+      heartNote: 'Apúntate a la lista de espera y sé de los primeros en unirte a Punto.',
       errors: {
         emptyEmail: 'Introduce tu correo electrónico para unirte a la lista.',
         invalidEmail:
@@ -72,9 +71,9 @@ export const TRANSLATIONS = {
   en: {
     languageSwitcherLabel: 'Language selector',
     waitlist: {
-      headline: 'Find your co-founder.',
+      headline: 'Find your future co-founder.',
       subtitle:
-        'Punto connects entrepreneurs with the partners they need to build their idea. Create your profile, share what you are looking for, and match with people who complement your skills. Available on Android.',
+        'Connect with talented people, find your team, and build something together.',
       counterLabel: 'people waiting',
       emailLabel: 'Your email address',
       emailPlaceholder: 'Your email address',
@@ -82,9 +81,8 @@ export const TRANSLATIONS = {
       submittingButton: 'Joining...',
       consentPrefix: 'I accept the',
       consentLink: 'Privacy Policy',
-      consentSuffix:
-        'and agree to receive updates and an email when Punto launches. I can unsubscribe anytime.',
-      heartNote: "We'll let you know when Punto is ready",
+      consentSuffix: 'and agree to receive an email at launch.',
+      heartNote: 'Join the waitlist and be among the first to join Punto.',
       errors: {
         emptyEmail: 'Enter your email address to join the waitlist.',
         invalidEmail: 'Check your email format (example: name@email.com).',
