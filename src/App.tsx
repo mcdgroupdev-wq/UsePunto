@@ -78,7 +78,7 @@ function AppContent() {
   useEffect(() => {
     let title = 'Punto – Encuentra a tu futuro cofundador | Lista de espera';
     let description =
-      'Conecta con personas con talento, encuentra a tu equipo y construye algo juntos. Apúntate a la lista de espera y sé de los primeros en unirte a Punto.';
+      'Conecta con el talento adecuado, forma tu equipo y construye algo juntos. Sé de los primeros en descubrir Punto.';
 
     if (pathname === '/privacidad') {
       title = 'Política de privacidad – Punto app';

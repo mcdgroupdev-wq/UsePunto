@@ -333,14 +333,11 @@ export function ConfirmationView({
         </div>
       </main>
 
-      <footer className="flex w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 pt-1">
+      <footer className="flex w-full flex-col items-center gap-1 pt-2 text-center">
         <p className="text-[11.5px] font-medium text-[#52525B]">
           {PUNTO_BRAND.name} <span aria-hidden="true">·</span> {PUNTO_BRAND.developer}
         </p>
-        <span aria-hidden="true" className="text-[11.5px] text-[#52525B]">
-          ·
-        </span>
-        <nav aria-label={t.footer.legalAria} className="flex flex-wrap items-center justify-center gap-2 text-[11.5px] font-medium text-[#52525B]">
+        <nav aria-label={t.footer.legalAria} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#52525B]">
           <a
             href="/privacidad"
             onClick={(e: MouseEvent<HTMLAnchorElement>) => {

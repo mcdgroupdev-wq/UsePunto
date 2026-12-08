@@ -18,7 +18,7 @@ export const TRANSLATIONS = {
     waitlist: {
       headline: 'Encuentra a tu futuro cofundador.',
       subtitle:
-        'Conecta con personas con talento, encuentra a tu equipo y construye algo juntos.',
+        'Conecta con el talento adecuado, forma tu equipo y construye algo juntos.',
       counterLabel: 'personas en espera',
       emailLabel: 'Tu correo electrónico',
       emailPlaceholder: 'Tu correo electrónico',
@@ -27,7 +27,7 @@ export const TRANSLATIONS = {
       consentPrefix: 'Acepto la',
       consentLink: 'Política de privacidad',
       consentSuffix: 'y recibir un aviso por correo en el lanzamiento.',
-      heartNote: 'Apúntate a la lista de espera y sé de los primeros en unirte a Punto.',
+      heartNote: 'Sé de los primeros en descubrir Punto.',
       errors: {
         emptyEmail: 'Introduce tu correo electrónico para unirte a la lista.',
         invalidEmail:
@@ -73,7 +73,7 @@ export const TRANSLATIONS = {
     waitlist: {
       headline: 'Find your future co-founder.',
       subtitle:
-        'Connect with talented people, find your team, and build something together.',
+        'Connect with the right talent, build your team, and create something together.',
       counterLabel: 'people waiting',
       emailLabel: 'Your email address',
       emailPlaceholder: 'Your email address',
@@ -82,7 +82,7 @@ export const TRANSLATIONS = {
       consentPrefix: 'I accept the',
       consentLink: 'Privacy Policy',
       consentSuffix: 'and agree to receive an email at launch.',
-      heartNote: 'Join the waitlist and be among the first to join Punto.',
+      heartNote: 'Be among the first to join Punto.',
       errors: {
         emptyEmail: 'Enter your email address to join the waitlist.',
         invalidEmail: 'Check your email format (example: name@email.com).',

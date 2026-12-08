@@ -138,13 +138,16 @@ export function WaitlistView({
           className="text-center"
         >
           <h1
-            className="font-display text-[30px] leading-[1.08] font-bold tracking-[-0.035em] text-[#0B0B0D] sm:text-[33px]"
+            className="mx-auto max-w-[16ch] font-display text-[29px] leading-[1.08] font-bold tracking-[-0.035em] text-[#0B0B0D] sm:text-[33px]"
             style={{ textWrap: 'balance' }}
           >
             {t.waitlist.headline}
           </h1>
 
-          <p className="mx-auto mt-3 max-w-[38ch] text-[14px] leading-[1.55] text-[#52525B]">
+          <p
+            className="mx-auto mt-3 max-w-[34ch] text-[14.5px] leading-[1.52] text-[#52525B]"
+            style={{ textWrap: 'balance' }}
+          >
             {t.waitlist.subtitle}
           </p>
         </motion.div>
@@ -360,11 +363,11 @@ export function WaitlistView({
           </label>
 
           {/* Nota inferior con latido suave */}
-          <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-[12px] font-medium text-[#27272A]">
+          <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-[12px] font-medium text-[#3F3F46]">
             <motion.span
               animate={{ scale: [1, 1.18, 1] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex"
+              className="inline-flex shrink-0"
             >
               <Heart className="h-3.5 w-3.5 fill-[#0B0B0D] text-[#0B0B0D]" aria-hidden="true" />
             </motion.span>
@@ -375,14 +378,11 @@ export function WaitlistView({
 
       <footer className="flex w-full flex-col items-center gap-2.5 pt-4">
         <FooterSocialLinks />
-        <div className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <div className="flex w-full flex-col items-center gap-1 text-center">
           <p className="text-[11.5px] font-medium text-[#71717A]">
             {PUNTO_BRAND.name} <span aria-hidden="true">·</span> {PUNTO_BRAND.developer}
           </p>
-          <span aria-hidden="true" className="text-[11.5px] text-[#71717A]">
-            ·
-          </span>
-        <nav aria-label={t.footer.legalAria} className="flex flex-wrap items-center justify-center gap-2 text-[11.5px] font-medium text-[#71717A]">
+        <nav aria-label={t.footer.legalAria} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#71717A]">
           <a
             href="/privacidad"
             onClick={(e: MouseEvent<HTMLAnchorElement>) => {

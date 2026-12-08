@@ -15,7 +15,7 @@ const ROUTES = [
     outFile: path.join(distDir, 'index.html'),
     title: 'Punto – Encuentra a tu futuro cofundador | Lista de espera',
     description:
-      'Conecta con personas con talento, encuentra a tu equipo y construye algo juntos. Apúntate a la lista de espera y sé de los primeros en unirte a Punto.',
+      'Conecta con el talento adecuado, forma tu equipo y construye algo juntos. Sé de los primeros en descubrir Punto.',
   },
   {
     route: '/privacidad',

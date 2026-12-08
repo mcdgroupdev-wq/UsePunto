@@ -138,92 +138,6 @@ function ConvergingMatchCard({
   );
 }
 
-interface MobileBackgroundMatchClusterProps {
-  leftSrc: string;
-  rightSrc: string;
-  label: string;
-  duration?: number;
-  delay?: number;
-}
-
-function MobileBackgroundMatchCluster({
-  leftSrc,
-  rightSrc,
-  label,
-  duration = 7.2,
-  delay = 0,
-}: MobileBackgroundMatchClusterProps) {
-  const times = [0, 0.14, 0.38, 0.78, 0.92, 1];
-
-  return (
-    <div className="relative flex flex-col items-center">
-      <div className="relative flex h-[78px] w-[136px] items-center justify-center">
-        <motion.div
-          animate={{
-            scale: [0.6, 0.7, 1.45, 1.8, 0.6, 0.6],
-            opacity: [0, 0, 0.32, 0, 0, 0],
-          }}
-          transition={{ duration, times, repeat: Infinity, ease: 'easeOut', delay }}
-          className="pointer-events-none absolute h-11 w-11 rounded-full border border-[#0B0B0D]/15"
-        />
-
-        <motion.div
-          animate={{
-            x: [-24, -20, 2, 2, -22, -24],
-            y: [-12, -10, -2, -2, -11, -12],
-            scale: [0.9, 0.94, 1.02, 1, 0.92, 0.9],
-          }}
-          transition={{ duration, times, repeat: Infinity, ease: [0.16, 1, 0.3, 1], delay }}
-          className="h-12 w-12 overflow-hidden rounded-full border-2 border-white bg-[#F0F1F4] shadow-[0_6px_14px_rgba(0,0,0,0.06)]"
-        >
-          <img
-            src={leftSrc}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover saturate-[0.72]"
-          />
-        </motion.div>
-
-        <motion.div
-          animate={{
-            x: [24, 20, -2, -2, 22, 24],
-            y: [12, 10, 2, 2, 11, 12],
-            scale: [0.9, 0.94, 1.02, 1, 0.92, 0.9],
-          }}
-          transition={{ duration, times, repeat: Infinity, ease: [0.16, 1, 0.3, 1], delay }}
-          className="h-12 w-12 overflow-hidden rounded-full border-2 border-white bg-[#F0F1F4] shadow-[0_6px_14px_rgba(0,0,0,0.06)]"
-        >
-          <img
-            src={rightSrc}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover saturate-[0.72]"
-          />
-        </motion.div>
-
-        <motion.div
-          animate={{
-            scale: [0.45, 0.55, 1.12, 1, 0.5, 0.45],
-            opacity: [0.2, 0.4, 0.9, 0.9, 0.3, 0.2],
-          }}
-          transition={{ duration, times, repeat: Infinity, ease: [0.16, 1, 0.3, 1], delay }}
-          className="absolute z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#18181B] shadow-[0_4px_10px_rgba(0,0,0,0.12)]"
-        >
-          <PuntoSymbol size={19} tone="light" />
-        </motion.div>
-      </div>
-
-      <motion.span
-        animate={{ opacity: [0.18, 0.3, 0.8, 0.8, 0.25, 0.18], y: [3, 2, 0, 0, 2, 3] }}
-        transition={{ duration, times, repeat: Infinity, delay }}
-        className="rounded-full border border-black/[0.05] bg-white/80 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[-0.01em] text-[#3F3F46] backdrop-blur-sm"
-      >
-        {label}
-      </motion.span>
-    </div>
-  );
-}
-
 function DiscoverProfileFloatCard() {
   return (
     <motion.div
@@ -374,16 +288,8 @@ export function AmbientBackdrop() {
         }}
       />
 
-      {/* ESCENA MÓVIL (suave y discreta detrás de la lista de espera) */}
+      {/* ESCENA MÓVIL (limpia y sin solapamientos detrás del texto y pie de página) */}
       <div className="absolute inset-0 sm:hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 92% 48% at 50% 48%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.68) 62%, rgba(255,255,255,0.08) 100%)',
-          }}
-        />
-
         <svg
           className="absolute inset-0 h-full w-full"
           viewBox="0 0 390 844"
@@ -393,7 +299,7 @@ export function AmbientBackdrop() {
           <motion.path
             d="M -20 110 C 120 65, 260 140, 410 95"
             stroke="#0B0B0D"
-            strokeOpacity="0.06"
+            strokeOpacity="0.045"
             strokeWidth="1.25"
             strokeDasharray="5 7"
             animate={{ strokeDashoffset: [0, -48] }}
@@ -402,55 +308,13 @@ export function AmbientBackdrop() {
           <motion.path
             d="M -20 740 C 140 695, 250 770, 410 725"
             stroke="#0B0B0D"
-            strokeOpacity="0.06"
+            strokeOpacity="0.045"
             strokeWidth="1.25"
             strokeDasharray="5 7"
             animate={{ strokeDashoffset: [0, 48] }}
             transition={{ duration: 6.5, repeat: Infinity, ease: 'linear' }}
           />
         </svg>
-
-        <div className="absolute -top-2 -left-4 scale-[0.82] opacity-35">
-          <MobileBackgroundMatchCluster
-            leftSrc={CREATOR_ONE}
-            rightSrc={CREATOR_TWO}
-            label="Conexión Punto"
-            duration={7.2}
-            delay={0}
-          />
-        </div>
-
-        <motion.div
-          animate={{ y: [-4, 4, -4], rotate: [-6, 6, -6] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-6 right-5 opacity-25"
-        >
-          <PuntoSymbol size={28} />
-        </motion.div>
-
-        <div className="absolute -right-2 bottom-2 scale-[0.82] opacity-30">
-          <MobileBackgroundMatchCluster
-            leftSrc={CREATOR_THREE}
-            rightSrc={CREATOR_FOUR}
-            label="Nuevo equipo"
-            duration={7.8}
-            delay={1.8}
-          />
-        </div>
-
-        <motion.div
-          animate={{ y: [4, -4, 4] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/70 py-1 pr-2.5 pl-1 shadow-xs backdrop-blur-sm opacity-35"
-        >
-          <img
-            src={CREATOR_ONE}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="h-5 w-5 rounded-full object-cover saturate-[0.75]"
-          />
-          <span className="text-[9.5px] font-medium text-[#3F3F46]">Punto · Conexión</span>
-        </motion.div>
       </div>
 
       {/* Arcos SVG muy sutiles en desktop */}
