@@ -140,11 +140,10 @@ export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroPhonesOpacity = useTransform(heroScroll, [0, 0.72], [1, 0]);
-  const heroPhonesY = useTransform(heroScroll, [0, 1], [0, -70]);
-  const heroPhonesScale = useTransform(heroScroll, [0, 0.8], [1, 0.92]);
+  const heroPhonesOpacity = useTransform(heroScroll, [0, 0.78], [1, 0]);
+  const heroPhonesY = useTransform(heroScroll, [0, 1], [0, -56]);
   const heroCopyOpacity = useTransform(heroScroll, [0.05, 0.85], [1, 0]);
-  const heroCopyY = useTransform(heroScroll, [0, 1], [0, -40]);
+  const heroCopyY = useTransform(heroScroll, [0, 1], [0, -36]);
 
   // Progreso animado fluido en la línea vertical narrativa
   const { scrollYProgress: timelineScroll } = useScroll({
@@ -343,38 +342,34 @@ export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
               style={{
                 opacity: heroPhonesOpacity,
                 y: heroPhonesY,
-                scale: heroPhonesScale,
               }}
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mx-auto flex max-w-[440px] flex-col items-center"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="relative mx-auto flex max-w-[520px] flex-col items-center"
             >
-              <div className="relative flex items-center justify-center pt-1">
-                <div className="hidden w-[180px] translate-x-22 translate-y-8 rotate-[6deg] opacity-65 sm:block">
-                  <PhoneMockup
-                    src={HERO_MATCHES_IMG}
-                    alt={t.hero.screenMatchesAlt}
-                    priority
-                    darkFrame
-                    fadeBottom
-                  />
-                </div>
-
-                <div className="relative z-10 w-[218px] sm:-ml-28 sm:w-[242px]">
+              <div className="relative flex items-end justify-center gap-4 pt-2 sm:gap-6">
+                <div className="relative z-10 w-[224px] sm:w-[252px]">
                   <PhoneMockup
                     src={HERO_DISCOVER_IMG}
                     alt={t.hero.screenDiscoverAlt}
                     priority
                     darkFrame
-                    tilted
-                    fadeBottom
+                  />
+                </div>
+
+                <div className="hidden w-[200px] sm:block">
+                  <PhoneMockup
+                    src={HERO_MATCHES_IMG}
+                    alt={t.hero.screenMatchesAlt}
+                    priority
+                    darkFrame
                   />
                 </div>
               </div>
 
-              <div className="-mt-10 relative z-20 select-none sm:-mt-12">
-                <p className="font-display text-[50px] leading-none font-bold tracking-[-0.045em] text-white sm:text-[68px]">
+              <div className="mt-6 select-none">
+                <p className="font-display text-[46px] leading-none font-bold tracking-[-0.045em] text-white sm:text-[62px]">
                   {PUNTO_BRAND.name}
                 </p>
               </div>
@@ -643,11 +638,11 @@ export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
           </div>
         </section>
 
-        {/* 4. MOSTRAR LA APP (Escenario oscuro con capturas reales de Play Store / App Store) */}
+        {/* 4. MOSTRAR LA APP (Escenario oscuro con capturas reales nítidas) */}
         <motion.section
           id="app"
-          initial={{ opacity: 0, y: 44, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.14 }}
           transition={SCROLL_REVEAL_TRANSITION}
           className="scroll-mt-24 py-10 sm:py-16"
@@ -694,29 +689,29 @@ export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
                 })}
               </div>
 
-              {/* Teléfono inclinado central protagonista con transición fluida */}
-              <div className="mt-12 flex min-h-[540px] items-start justify-center">
+              {/* Teléfono protagonista recto y nítido con transición suave */}
+              <div className="mt-10 flex min-h-[580px] items-start justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={selectedScreen.id}
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -16, scale: 0.96 }}
-                    transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -14 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <PhoneMockup
                       src={selectedScreen.image}
                       alt={selectedScreen.alt}
                       label={selectedScreen.title}
                       caption={selectedScreen.caption}
+                      size="lg"
                       darkFrame
-                      tilted
                     />
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              {/* Tira rápida de las 4 capturas reales en desktop */}
+              {/* Tira rápida de las 4 capturas reales nítidas en desktop */}
               <div className="mt-12 hidden grid-cols-4 gap-5 border-t border-white/[0.08] pt-10 lg:grid">
                 {t.showcase.screens.map((screen) => {
                   const isActive = screen.id === selectedScreen.id;
@@ -731,13 +726,12 @@ export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
                           : 'border-white/[0.06] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
                       }`}
                     >
-                      <div className="w-[140px]">
-                        <PhoneMockup
-                          src={screen.image}
-                          alt={screen.alt}
-                          darkFrame
-                        />
-                      </div>
+                      <PhoneMockup
+                        src={screen.image}
+                        alt={screen.alt}
+                        size="sm"
+                        darkFrame
+                      />
                       <span className="mt-4 font-display text-[14px] font-semibold text-white">
                         {screen.label}
                       </span>
