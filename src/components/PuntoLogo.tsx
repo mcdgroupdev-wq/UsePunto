@@ -114,14 +114,23 @@ export function PuntoSymbol({
 
 interface PuntoBrandMarkProps {
   symbolSize?: number;
+  tone?: 'dark' | 'light';
   className?: string;
 }
 
-export function PuntoBrandMark({ symbolSize = 42, className = '' }: PuntoBrandMarkProps) {
+export function PuntoBrandMark({
+  symbolSize = 42,
+  tone = 'dark',
+  className = '',
+}: PuntoBrandMarkProps) {
   return (
-    <div className={`inline-flex items-center gap-2 select-none ${className}`}>
-      <PuntoSymbol size={symbolSize} interactive />
-      <span className="font-display text-[22px] font-bold leading-none tracking-[-0.03em] text-[#0B0B0D] whitespace-nowrap shrink-0">
+    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+      <PuntoSymbol size={symbolSize} tone={tone} interactive />
+      <span
+        className={`font-display text-[21px] font-bold leading-none tracking-[-0.03em] whitespace-nowrap shrink-0 ${
+          tone === 'light' ? 'text-white' : 'text-[#0B0B0D]'
+        }`}
+      >
         {PUNTO_BRAND.name}
       </span>
     </div>

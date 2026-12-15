@@ -53,86 +53,24 @@ export function ConfirmationView({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -24 }}
-      transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -16 }}
+      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
       className="flex flex-1 flex-col justify-between"
     >
-      <header className="flex w-full items-center justify-between gap-3 rounded-full border border-black/[0.06] bg-white/92 px-3.5 py-2 shadow-[0_6px_22px_rgba(15,23,42,0.05)] backdrop-blur-md">
-        <PuntoBrandMark symbolSize={30} />
-        <LanguageToggle variant="inline" />
+      <header className="flex w-full items-center justify-between gap-3 rounded-full border border-white/[0.12] bg-[#0B0B0E]/90 px-4 py-2 backdrop-blur-md">
+        <PuntoBrandMark symbolSize={26} tone="light" />
+        <LanguageToggle variant="dark" />
       </header>
 
-      <main className="my-auto w-full py-4 text-center">
-        {/* Emblema animado de éxito */}
-        <div className="relative mx-auto flex h-28 w-28 items-center justify-center">
+      <main className="my-auto w-full py-6 text-center">
+        <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.65 }}
-            animate={{ opacity: [0.6, 1, 0.85], scale: [0.8, 1.05, 1] }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 rounded-full border border-white bg-white/75 shadow-[0_14px_36px_rgba(15,23,42,0.06)]"
-            aria-hidden="true"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.72 }}
-            animate={{ opacity: 0.9, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-2.5 rounded-full border border-white bg-white/90"
-            aria-hidden="true"
-          />
-
-          {/* Partículas flotantes orgánicas */}
-          <motion.span
-            initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-            animate={{ opacity: 0.9, scale: 1, x: -52, y: 2 }}
-            transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute h-3.5 w-2 -rotate-24 rounded-full bg-[#18181B]"
-            aria-hidden="true"
-          />
-          <motion.span
-            initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-            animate={{ opacity: 0.85, scale: 1, x: -30, y: -40 }}
-            transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute h-2.5 w-1 rotate-[-32deg] rounded-full bg-[#18181B]"
-            aria-hidden="true"
-          />
-          <motion.span
-            initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-            animate={{ opacity: 0.9, scale: 1, x: 5, y: -54 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute h-2 w-2 rounded-full bg-[#18181B]"
-            aria-hidden="true"
-          />
-          <motion.span
-            initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-            animate={{ opacity: 0.8, scale: 1, x: 46, y: 16 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute h-2.5 w-1 rotate-[48deg] rounded-full bg-[#18181B]"
-            aria-hidden="true"
-          />
-          <motion.span
-            initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-            animate={{ opacity: 0.65, scale: 1, x: -42, y: 34 }}
-            transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute h-2.5 w-1.5 rotate-[38deg] rounded-full bg-[#71717A]"
-            aria-hidden="true"
-          />
-
-          {/* Pulso expansivo al completarse el check */}
-          <motion.div
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: [0.85, 1.55], opacity: [0.45, 0] }}
-            transition={{ delay: 0.22, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute h-[68px] w-[68px] rounded-full border-2 border-[#0A0A0C]/25"
-            aria-hidden="true"
-          />
-
-          <motion.div
-            initial={{ scale: 0.45, opacity: 0 }}
+            initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-            className="relative flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[#0A0A0C] text-white shadow-[0_14px_28px_rgba(10,10,12,0.22)]"
+            className="flex h-[70px] w-[70px] items-center justify-center rounded-full bg-white text-[#050507] shadow-[0_14px_36px_rgba(255,255,255,0.18)]"
           >
             <svg
               width="32"
@@ -144,115 +82,80 @@ export function ConfirmationView({
             >
               <motion.path
                 d="M 8 16.5 L 13.5 22 L 24 10.5"
-                stroke="#FFFFFF"
+                stroke="#050507"
                 strokeWidth="3.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{
-                  pathLength: { delay: 0.2, duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                  opacity: { delay: 0.2, duration: 0.1 },
+                  pathLength: { delay: 0.15, duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                  opacity: { delay: 0.15, duration: 0.1 },
                 }}
               />
             </svg>
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+        <h1
+          className="font-display mt-4 text-[28px] leading-[1.1] font-bold tracking-[-0.03em] text-white"
+          style={{ textWrap: 'balance' }}
         >
-          <h1
-            className="font-display mt-4 text-[28px] leading-[1.1] font-bold tracking-[-0.03em] text-[#0B0B0D]"
-            style={{ textWrap: 'balance' }}
-          >
-            {t.confirmation.title}
-          </h1>
+          {t.confirmation.title}
+        </h1>
 
-          <p className="mx-auto mt-2.5 max-w-[34ch] text-[13.5px] leading-[1.52] text-[#52525B]">
-            {t.confirmation.subtitle}
-          </p>
-        </motion.div>
+        <p className="mx-auto mt-3 max-w-[34ch] text-[14.5px] leading-[1.55] text-[#A1A1AA]">
+          {t.confirmation.subtitle}
+        </p>
 
-        {/* Recordatorio */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 flex items-center gap-3 rounded-[22px] border border-white bg-white/88 px-4 py-3 text-left shadow-[0_6px_18px_rgba(15,23,42,0.04)] backdrop-blur-sm"
-        >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F1F2F6] text-[#0B0B0D]">
+        <div className="mt-6 flex items-center gap-3 rounded-[22px] border border-white/[0.1] bg-[#0B0B0E] px-4 py-3.5 text-left">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-white">
             <Bell className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
           </div>
           <div>
-            <p className="text-[13px] font-semibold text-[#0B0B0D]">{t.confirmation.reminderTitle}</p>
-            <p className="text-[12px] text-[#71717A]">
+            <p className="text-[13.5px] font-semibold text-white">{t.confirmation.reminderTitle}</p>
+            <p className="text-[12.5px] text-[#A1A1AA]">
               {t.confirmation.reminderBody}
             </p>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Botón secundario Volver al inicio */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4"
-        >
-          <motion.button
+        <div className="mt-5">
+          <button
             type="button"
             onClick={onBack}
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.985 }}
-            className="inline-flex h-[50px] w-full items-center justify-center rounded-full bg-[#0A0A0C] px-7 text-[14.5px] font-semibold text-white shadow-[0_12px_24px_rgba(10,10,12,0.16)] transition-colors duration-150 hover:bg-[#1C1C20] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0B0B0D]/20 whitespace-nowrap"
+            className="inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-white px-7 text-[14.5px] font-semibold text-[#050507] shadow-[0_12px_28px_rgba(255,255,255,0.12)] transition-colors duration-150 hover:bg-[#E4E4E7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/25 whitespace-nowrap"
           >
             {t.confirmation.backButton}
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
 
-        {/* Redes sociales */}
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.38 }}
-          className="mt-6"
-          aria-label={t.confirmation.socialsLabel}
-        >
-          <h2 className="font-display text-[14px] font-bold tracking-[-0.01em] text-[#0B0B0D]">
+        <section className="mt-7" aria-label={t.confirmation.socialsLabel}>
+          <h2 className="font-display text-[13.5px] font-semibold text-[#D4D4D8]">
             {t.confirmation.socialsHeading}
           </h2>
           <div className="mt-3 flex items-center justify-center gap-3">
             {PUNTO_BRAND.socials.map((social) => (
-              <motion.a
+              <a
                 key={social.id}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                whileHover={{ y: -3, scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-white bg-white/95 text-[#0B0B0D] shadow-[0_6px_16px_rgba(15,23,42,0.06)] transition-shadow duration-150 hover:shadow-[0_10px_22px_rgba(15,23,42,0.1)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/10"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-[#D4D4D8] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
               >
                 <SocialIcon id={social.id} />
-              </motion.a>
+              </a>
             ))}
           </div>
-        </motion.section>
-
-        <div className="mx-auto mt-5 flex max-w-[230px] items-center justify-center" aria-hidden="true">
-          <div className="h-[1px] flex-1 bg-black/[0.08]" />
-          <div className="h-[3px] w-6 rounded-full bg-black/[0.15]" />
-          <div className="h-[1px] flex-1 bg-black/[0.08]" />
-        </div>
+        </section>
       </main>
 
       <footer className="flex w-full flex-col items-center gap-1 pt-2 text-center">
-        <p className="text-[11.5px] font-medium text-[#52525B]">
+        <p className="text-[11.5px] font-medium text-[#71717A]">
           {PUNTO_BRAND.name} <span aria-hidden="true">·</span> {PUNTO_BRAND.developer}
         </p>
-        <nav aria-label={t.footer.legalAria} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#52525B]">
+        <nav aria-label={t.footer.legalAria} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#A1A1AA]">
           <a
             href="/privacidad"
             onClick={(e: MouseEvent<HTMLAnchorElement>) => {
@@ -261,7 +164,7 @@ export function ConfirmationView({
                 onNavigate('/privacidad');
               }
             }}
-            className="transition-colors hover:text-[#0B0B0D]"
+            className="transition-colors hover:text-white"
           >
             {t.footer.privacy}
           </a>
@@ -274,7 +177,7 @@ export function ConfirmationView({
                 onNavigate('/eliminar-cuenta');
               }
             }}
-            className="transition-colors hover:text-[#0B0B0D]"
+            className="transition-colors hover:text-white"
           >
             {t.footer.deleteAccount}
           </a>
@@ -287,7 +190,7 @@ export function ConfirmationView({
                 onNavigate('/terminos');
               }
             }}
-            className="transition-colors hover:text-[#0B0B0D]"
+            className="transition-colors hover:text-white"
           >
             {t.footer.terms}
           </a>
@@ -300,7 +203,7 @@ export function ConfirmationView({
                 onNavigate('/seguridad-infantil');
               }
             }}
-            className="transition-colors hover:text-[#0B0B0D]"
+            className="transition-colors hover:text-white"
           >
             {t.footer.childSafety}
           </a>
@@ -313,7 +216,7 @@ export function ConfirmationView({
                 onNavigate('/aviso-legal');
               }
             }}
-            className="transition-colors hover:text-[#0B0B0D]"
+            className="transition-colors hover:text-white"
           >
             {t.footer.legalNotice}
           </a>

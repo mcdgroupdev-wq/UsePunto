@@ -1,10 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ChildSafetyPage } from './components/ChildSafetyPage';
 import { DeleteAccountPage } from './components/DeleteAccountPage';
 import { LegalNoticePage } from './components/LegalNoticePage';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
-import { ScreenShell } from './components/ScreenShell';
 import { TermsPage } from './components/TermsPage';
 import { WaitlistView } from './components/WaitlistView';
 import { I18nProvider } from './i18n';
@@ -38,12 +36,7 @@ export function renderRoute(route: PrerenderRoute): string {
 
   return renderToStaticMarkup(
     <I18nProvider forcedLocale="es">
-      <div className="relative min-h-dvh overflow-x-hidden bg-[#E9ECF2] text-[#0B0B0D]">
-        <AmbientBackdrop />
-        <ScreenShell>
-          <WaitlistView onSuccess={noop} onNavigate={noop} />
-        </ScreenShell>
-      </div>
+      <WaitlistView onSuccess={noop} onNavigate={noop} />
     </I18nProvider>,
   );
 }

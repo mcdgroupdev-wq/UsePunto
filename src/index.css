@@ -8,8 +8,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f7f8fa;
-    color: #0b0b0d;
+    background-color: #050507;
+    color: #f5f5f7;
     scroll-behavior: smooth;
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
@@ -27,6 +27,14 @@
   input:-webkit-autofill:focus {
     -webkit-text-fill-color: #0b0b0d;
     -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  input.dark-autofill:-webkit-autofill,
+  input.dark-autofill:-webkit-autofill:hover,
+  input.dark-autofill:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #121216 inset;
     transition: background-color 9999s ease-in-out 0s;
   }
 }

@@ -1,6 +1,5 @@
 import { AnimatePresence } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
-import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ChildSafetyPage } from './components/ChildSafetyPage';
 import { ConfirmationView } from './components/ConfirmationView';
 import { DeleteAccountPage } from './components/DeleteAccountPage';
@@ -72,9 +71,9 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    let title = 'Punto – Encuentra a tu futuro cofundador | Lista de espera';
+    let title = 'Punto – Encuentra a las personas que pueden hacer tu idea realidad';
     let description =
-      'Conecta con el talento adecuado, forma tu equipo y construye algo juntos. Sé de los primeros en descubrir Punto.';
+      'Conecta con personas con talento, encuentra colaboradores y construye proyectos juntos. Únete a la lista de espera de Punto.';
 
     if (pathname === '/privacidad') {
       title = 'Política de privacidad – Punto app';
@@ -144,6 +143,9 @@ function AppContent() {
 
   const handleRegistrationSuccess = useCallback(() => {
     setScreen('confirmation');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   const handleBackToWaitlist = useCallback(() => {
@@ -180,22 +182,16 @@ function AppContent() {
     return <NotFoundPage onNavigate={navigate} />;
   }
 
-  return (
-    <div className="relative min-h-dvh overflow-x-hidden bg-[#E9ECF2] text-[#0B0B0D]">
-      <AmbientBackdrop />
+  if (screen === 'waitlist') {
+    return <WaitlistView onSuccess={handleRegistrationSuccess} onNavigate={navigate} />;
+  }
 
-      <ScreenShell>
+  return (
+    <div className="relative min-h-dvh overflow-x-hidden bg-[#050507] text-[#F5F5F7]">
+      <ScreenShell dark>
         <AnimatePresence mode="wait">
           {screen === 'intro' && (
             <IntroSequence key="intro" onComplete={handleIntroComplete} />
-          )}
-
-          {screen === 'waitlist' && (
-            <WaitlistView
-              key="waitlist"
-              onSuccess={handleRegistrationSuccess}
-              onNavigate={navigate}
-            />
           )}
 
           {screen === 'confirmation' && (

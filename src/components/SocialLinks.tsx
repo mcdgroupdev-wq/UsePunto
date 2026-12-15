@@ -35,16 +35,18 @@ export function SocialIcon({ id }: { id: 'tiktok' | 'instagram' | 'youtube' }) {
 }
 
 interface FooterSocialLinksProps {
+  tone?: 'light' | 'dark';
   className?: string;
 }
 
-export function FooterSocialLinks({ className = '' }: FooterSocialLinksProps) {
+export function FooterSocialLinks({ tone = 'light', className = '' }: FooterSocialLinksProps) {
   const items = PUNTO_BRAND.socials;
+  const isDark = tone === 'dark';
 
   return (
     <div
       aria-label="Redes sociales de Punto"
-      className={`flex items-center justify-center gap-2 ${className}`}
+      className={`flex items-center justify-center gap-2.5 ${className}`}
     >
       {items.map((item) => (
         <a
@@ -54,7 +56,11 @@ export function FooterSocialLinks({ className = '' }: FooterSocialLinksProps) {
           rel="noopener noreferrer"
           aria-label={item.label}
           title={item.label}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.06] bg-white/85 text-[#52525B] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:text-[#0B0B0D] hover:shadow-[0_4px_12px_rgba(15,23,42,0.08)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/10"
+          className={
+            isDark
+              ? 'flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.05] text-[#A1A1AA] transition-all hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.1] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20'
+              : 'flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.06] bg-white/85 text-[#52525B] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:text-[#0B0B0D] hover:shadow-[0_4px_12px_rgba(15,23,42,0.08)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/10'
+          }
         >
           <SocialIcon id={item.id} />
         </a>
