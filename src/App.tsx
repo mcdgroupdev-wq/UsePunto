@@ -1,5 +1,6 @@
 import { AnimatePresence } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
+import { AdminPanel } from './components/AdminPanel';
 import { ChildSafetyPage } from './components/ChildSafetyPage';
 import { ConfirmationView } from './components/ConfirmationView';
 import { DeleteAccountPage } from './components/DeleteAccountPage';
@@ -11,7 +12,7 @@ import { ScreenShell } from './components/ScreenShell';
 import { TermsPage } from './components/TermsPage';
 import { UnsubscribeView } from './components/UnsubscribeView';
 import { WaitlistView } from './components/WaitlistView';
-import { I18nProvider } from './i18n';
+import { I18nProvider, useI18n } from './i18n';
 
 type AppScreen = 'intro' | 'waitlist' | 'confirmation' | 'unsubscribe';
 
@@ -55,11 +56,13 @@ export default function App() {
 }
 
 function AppContent() {
+  const { locale } = useI18n();
   const [pathname, setPathname] = useState<string>(() => getCurrentPathname());
   const [unsubscribeToken, setUnsubscribeToken] = useState<string | null>(() =>
     getUnsubscribeTokenFromUrl(),
   );
   const [screen, setScreen] = useState<AppScreen>(() => getInitialScreen());
+  const [pendingAdminEmail, setPendingAdminEmail] = useState<string>('');
 
   useEffect(() => {
     const handlePopState = () => {
@@ -95,11 +98,26 @@ function AppContent() {
       title = 'Eliminar cuenta – Punto app';
       description =
         'Cómo solicitar la eliminación de tu cuenta y datos personales en Punto app (MCD Group): desde la app o por correo electrónico.';
+    } else if (pathname === '/admin') {
+      title = 'Administración – Punto';
+      description = 'Panel privado de administración de Punto.';
     } else if (pathname !== '/') {
       title = 'Página no encontrada – Punto app';
     }
 
     document.title = title;
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (pathname === '/admin') {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+
     const canonicalUrl = `https://usepunto.com${pathname === '/' ? '/' : pathname}`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
@@ -122,6 +140,34 @@ function AppContent() {
       canonicalLink.setAttribute('href', canonicalUrl);
     }
   }, [pathname]);
+
+  // Anonymous visit tracking (no cookies, no IP stored, deduplicated per path per session)
+  useEffect(() => {
+    if (typeof window === 'undefined' || pathname === '/admin') {
+      return;
+    }
+    const key = `punto_visit_${pathname}`;
+    try {
+      if (window.sessionStorage.getItem(key)) {
+        return;
+      }
+      window.sessionStorage.setItem(key, '1');
+    } catch {
+      // Ignore storage errors
+    }
+    void fetch('/api/analytics/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: pathname,
+        referrer: document.referrer || '',
+        locale,
+      }),
+      keepalive: true,
+    }).catch(() => {
+      // Ignore transient analytics failures
+    });
+  }, [pathname, locale]);
 
   const navigate = useCallback((targetPath: string) => {
     const normalized = normalizePathname(targetPath);
@@ -178,12 +224,25 @@ function AppContent() {
     return <DeleteAccountPage onNavigate={navigate} />;
   }
 
+  if (pathname === '/admin') {
+    return <AdminPanel initialEmail={pendingAdminEmail} onNavigate={navigate} />;
+  }
+
   if (pathname !== '/') {
     return <NotFoundPage onNavigate={navigate} />;
   }
 
   if (screen === 'waitlist') {
-    return <WaitlistView onSuccess={handleRegistrationSuccess} onNavigate={navigate} />;
+    return (
+      <WaitlistView
+        onSuccess={handleRegistrationSuccess}
+        onNavigate={navigate}
+        onAdminDetected={(adminEmail) => {
+          setPendingAdminEmail(adminEmail);
+          navigate('/admin');
+        }}
+      />
+    );
   }
 
   return (

@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { handleAdminOrAnalyticsRequest } from './adminService.ts';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -720,6 +721,7 @@ export interface ApiRequestContext {
   origin?: string;
   searchParams: URLSearchParams;
   authorizationHeader: string | null;
+  userAgent?: string;
   body: Record<string, unknown>;
   clientIp: string;
 }
@@ -745,6 +747,38 @@ function normalizeApiPath(pathname: string): string {
 export async function handleApiRequest(ctx: ApiRequestContext): Promise<ApiResponsePayload> {
   const method = ctx.method.toUpperCase();
   const route = normalizeApiPath(ctx.pathname);
+
+  if (route.startsWith('/api/admin/') && route !== '/api/admin/launch-notify') {
+    const adminRes = await handleAdminOrAnalyticsRequest({
+      method,
+      route,
+      authorizationHeader: ctx.authorizationHeader,
+      userAgent: ctx.userAgent ?? '',
+      body: ctx.body,
+      clientIp: ctx.clientIp,
+      supabase: getSupabaseAdmin(),
+      sessionSocialClicks,
+    });
+    if (adminRes) {
+      return adminRes;
+    }
+  }
+
+  if (route.startsWith('/api/analytics/')) {
+    const analyticsRes = await handleAdminOrAnalyticsRequest({
+      method,
+      route,
+      authorizationHeader: ctx.authorizationHeader,
+      userAgent: ctx.userAgent ?? '',
+      body: ctx.body,
+      clientIp: ctx.clientIp,
+      supabase: getSupabaseAdmin(),
+      sessionSocialClicks,
+    });
+    if (analyticsRes) {
+      return analyticsRes;
+    }
+  }
 
   if (method === 'GET' && route === '/api/waitlist/count') {
     const supabase = getSupabaseAdmin();

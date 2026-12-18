@@ -32,6 +32,7 @@ async function startServer() {
       origin: fullUrl.origin,
       searchParams: fullUrl.searchParams,
       authorizationHeader: req.headers.authorization ?? null,
+      userAgent: typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : '',
       body,
       clientIp: req.ip || 'unknown',
     });

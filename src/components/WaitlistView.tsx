@@ -26,6 +26,7 @@ import { FooterSocialLinks } from './SocialLinks';
 interface WaitlistViewProps {
   onSuccess: () => Promise<void> | void;
   onNavigate?: (path: string) => void;
+  onAdminDetected?: (email: string) => void;
 }
 
 type WaitlistErrorKey = 'emptyEmail' | 'invalidEmail' | 'missingConsent' | 'generic';
@@ -118,7 +119,7 @@ function BrandBlueprintCard() {
   );
 }
 
-export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
+export function WaitlistView({ onSuccess, onNavigate, onAdminDetected }: WaitlistViewProps) {
   const { t } = useI18n();
   const emailInputId = useId();
   const feedbackMessageId = useId();
@@ -218,6 +219,27 @@ export function WaitlistView({ onSuccess, onNavigate }: WaitlistViewProps) {
       setHasDuplicateNotice(false);
       setErrorKey('invalidEmail');
       return;
+    }
+
+    // Server-side check: never exposes the admin email in client code.
+    if (onAdminDetected) {
+      try {
+        const checkRes = await fetch('/api/admin/check-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: normalized }),
+        });
+        if (checkRes.ok) {
+          const checkJson = (await checkRes.json()) as { isAdmin?: boolean };
+          if (checkJson.isAdmin === true) {
+            setEmail('');
+            onAdminDetected(normalized);
+            return;
+          }
+        }
+      } catch {
+        // Proceed with normal waitlist signup if admin check endpoint is unavailable
+      }
     }
 
     if (!marketingConsent) {
