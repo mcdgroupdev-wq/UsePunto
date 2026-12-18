@@ -16,7 +16,6 @@ import {
 import { type FormEvent, type MouseEvent, useId, useRef, useState } from 'react';
 import { isValidEmail, normalizeEmail, PUNTO_BRAND } from '../config/punto';
 import { useI18n } from '../i18n';
-import { supabase } from '../lib/supabase';
 import { GalaxyBackdrop } from './GalaxyBackdrop';
 import { LanguageToggle } from './LanguageToggle';
 import { PhoneMockup } from './PhoneMockup';
@@ -248,37 +247,41 @@ export function WaitlistView({ onSuccess, onNavigate, onAdminDetected }: Waitlis
       return;
     }
 
-    if (!supabase) {
-      console.error(
-        'Supabase client is not initialized: missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY.',
-      );
-      setHasDuplicateNotice(false);
-      setErrorKey('generic');
-      return;
-    }
-
     setErrorKey(null);
     setHasDuplicateNotice(false);
     setSubmitting(true);
 
     try {
-      const { error } = await supabase
-        .from('waitlist')
-        .insert({ email: normalized, consent: true });
+      const response = await fetch('/api/waitlist/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalized,
+          marketingConsent: true,
+        }),
+      });
 
-      if (error) {
-        if (error.code === '23505') {
-          setHasDuplicateNotice(true);
-          return;
-        }
-        console.error(error);
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; duplicate?: boolean; message?: string }
+        | null;
+
+      if (response.status === 409 || payload?.duplicate === true) {
+        setHasDuplicateNotice(true);
+        return;
+      }
+
+      if (response.status === 400) {
+        setErrorKey('invalidEmail');
+        return;
+      }
+
+      if (!response.ok || payload?.ok === false) {
         setErrorKey('generic');
         return;
       }
 
       await onSuccess();
-    } catch (err) {
-      console.error(err);
+    } catch {
       setErrorKey('generic');
     } finally {
       setSubmitting(false);
@@ -1011,9 +1014,19 @@ export function WaitlistView({ onSuccess, onNavigate, onAdminDetected }: Waitlis
           </div>
 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
-            <p className="text-[12px] text-[#71717A]">
-              {PUNTO_BRAND.name} <span aria-hidden="true">·</span> {PUNTO_BRAND.developer}
-            </p>
+            <div className="flex items-center gap-3 text-[12px] text-[#71717A]">
+              <p>
+                {PUNTO_BRAND.name} <span aria-hidden="true">·</span> {PUNTO_BRAND.developer}
+              </p>
+              <span aria-hidden="true" className="text-white/15">·</span>
+              <a
+                href="/admin"
+                onClick={(e) => handleInternalLink(e, '/admin')}
+                className="transition-colors hover:text-[#D4D4D8]"
+              >
+                Admin
+              </a>
+            </div>
             <LanguageToggle variant="dark" />
           </div>
         </div>

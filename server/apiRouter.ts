@@ -913,11 +913,23 @@ export async function handleApiRequest(ctx: ApiRequestContext): Promise<ApiRespo
     const marketingConsent = ctx.body?.marketingConsent === true;
     const consentAt = marketingConsent ? new Date().toISOString() : null;
 
-    const { error: insertError } = await supabase.from('waitlist').insert({
+    let { error: insertError } = await supabase.from('waitlist').insert({
       email: rawEmail,
       marketing_consent: marketingConsent,
       consent_at: consentAt,
     });
+
+    if (
+      insertError &&
+      (insertError.code === 'PGRST204' || insertError.code === '42703') &&
+      /marketing_consent|consent_at/i.test(insertError.message || '')
+    ) {
+      const fallbackResult = await supabase.from('waitlist').insert({
+        email: rawEmail,
+        consent: marketingConsent,
+      });
+      insertError = fallbackResult.error;
+    }
 
     if (insertError) {
       console.error('[waitlist-register] Supabase insertError:', {

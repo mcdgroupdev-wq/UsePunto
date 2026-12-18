@@ -671,20 +671,6 @@ export function AdminPanel({ initialEmail = '', onNavigate }: AdminPanelProps) {
           </div>
         )}
 
-        {/* Aviso útil si las tablas opcionales aún no se han creado en Supabase */}
-        {dashboard &&
-          (dashboard.meta.visitsSource === 'memory' || dashboard.meta.adminSource === 'memory') && (
-            <div className="mb-6 rounded-2xl border border-[#FBBF24]/25 bg-[#FBBF24]/[0.07] px-4 py-3 text-[13px] leading-[1.5] text-[#FDE68A]">
-              Los correos de la lista de espera se leen en vivo desde Supabase. Para conservar también
-              las visitas y la contraseña tras reiniciar el servidor, ejecuta{' '}
-              <code className="rounded bg-black/35 px-1.5 py-0.5 text-[12px]">
-                supabase/migrations/003_create_admin_and_visits.sql
-              </code>{' '}
-              en Supabase (o define <code className="rounded bg-black/35 px-1.5 py-0.5 text-[12px]">ADMIN_EMAIL</code> y{' '}
-              <code className="rounded bg-black/35 px-1.5 py-0.5 text-[12px]">ADMIN_PASSWORD</code> en tus variables de entorno).
-            </div>
-          )}
-
         {/* Tarjetas KPI */}
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <div className="rounded-2xl border border-white/[0.1] bg-[#0B0B0E] p-5">

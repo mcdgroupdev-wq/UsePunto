@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { PUNTO_BRAND } from '../src/config/punto.ts';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
@@ -517,9 +518,19 @@ export async function handleAdminOrAnalyticsRequest(
     const envCreds = getEnvAdminCredentials();
     const { credential } = await loadStoredAdminCredential(supabase);
 
-    // Never trigger admin claim/hijack from the public waitlist form before admin is configured.
+    // Before initial setup is locked (no env var and no saved credential), route only
+    // Punto's existing public contact address straight to the one-time /admin setup screen.
     if (!envCreds.email && !credential) {
-      return { status: 200, headers: NO_STORE, body: { isAdmin: false } };
+      const initialContact = PUNTO_BRAND.contactEmail.trim().toLowerCase();
+      const matchedInitial = Boolean(initialContact && safeEqualStrings(rawEmail, initialContact));
+      return {
+        status: 200,
+        headers: NO_STORE,
+        body: {
+          isAdmin: matchedInitial,
+          needsPasswordSetup: matchedInitial,
+        },
+      };
     }
 
     const matched = doesEmailMatchAdmin(rawEmail, envCreds, credential);
